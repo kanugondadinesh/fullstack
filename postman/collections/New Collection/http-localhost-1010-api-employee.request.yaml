@@ -1,4 +1,5 @@
 $kind: http-request
+name: http://localhost:1010/api/employee
 url: ""
 method: GET
 order: 2000
