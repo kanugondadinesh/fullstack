@@ -29,4 +29,5 @@ public class StudentService {
     public StudentEntity updaStud(int id,StudentEntity student){
         return dao.updateStudent(id,student);
     }
+    
 }
