@@ -1,5 +1,7 @@
 package com.example.task_2.Services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.example.task_2.DAO.EmployeeDAO;
@@ -14,8 +16,20 @@ public class EmployeeServices {
     public Employee saveEmp(Employee employee){
         return dao.saveEmployee(employee);
     }
-    public Employee getAllEmp(){
-        return(Employee) dao.getAddEmployees();
+    public List<Employee> getAllEmp(){
+        return  dao.getAddEmployees();
         
+    }
+    public Employee getEmpById(int id ){
+        return dao.GetEmployeeById(id);
+    }
+    public Employee updateEmplo(int id ,Employee employee){
+        return dao.updateEmployee(id,employee);
+    }
+    public void deleteEmpById(int id){
+        dao.deleteEmployeeById(id);
+    }
+    public List <Employee> GetEmployeeByDet(String dept){
+        return dao.GetEmployeeByDepartment(dept);
     }
 }

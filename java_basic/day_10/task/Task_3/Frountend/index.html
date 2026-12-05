@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Inventory Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Product Inventory Management System</h1>
+    <div class="card">
+      <h2 id="formTitle">Add Product</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-grid">
+          <input type="text" id="productName" placeholder="Product Name" required />
+          <input type="text" id="category" placeholder="Category" required />
+          <input type="text" id="brand" placeholder="Brand" />
+          <input type="number" step="0.01" id="price" placeholder="Price" required />
+          <input type="number" id="quantity" placeholder="Quantity" required />
+          <input type="text" id="supplierName" placeholder="Supplier Name" />
+        </div>
+        <div class="btn-group">
+          <button type="submit" id="submitBtn">Save Product</button>
+          <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Search & Filter</h2>
+      <div class="filter-bar">
+        <input type="text" id="searchCategory" placeholder="Category (e.g. Electronics)" />
+        <button type="button" onclick="filterByCategory()">By Category</button>
+        <input type="text" id="searchBrand" placeholder="Brand (e.g. Logitech)" />
+        <button type="button" onclick="filterByBrand()">By Brand</button>
+        <input type="number" id="searchLowStock" placeholder="Low Stock Below" />
+        <button type="button" onclick="filterByLowStock()">Low Stock</button>
+        <button type="button" class="secondary" onclick="filterAvailable()">Available Only</button>
+        <button type="button" onclick="loadProducts()">Show All</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Supplier</th>
+            <th>Available</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Patient Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hospital Patient Management System</h1>
+    <div class="card">
+      <h2 id="formTitle">Register Patient</h2>
+      <form id="patientForm">
+        <input type="hidden" id="patientId" />
+        <div class="form-grid">
+          <input type="text" id="patientName" placeholder="Patient Name" required />
+          <input type="number" id="age" placeholder="Age" required />
+          <input type="text" id="gender" placeholder="Gender" />
+          <input type="text" id="phoneNumber" placeholder="Phone Number" />
+          <input type="text" id="disease" placeholder="Disease" />
+          <input type="text" id="doctorName" placeholder="Doctor Name" />
+          <input type="date" id="admissionDate" />
+          <input type="text" id="roomNumber" placeholder="Room Number" />
+          <input type="text" id="patientStatus" placeholder="Status (ADMITTED / DISCHARGED)" />
+        </div>
+        <div class="btn-group">
+          <button type="submit" id="submitBtn">Register Patient</button>
+          <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Search & Filter</h2>
+      <div class="filter-bar">
+        <input type="text" id="searchDoctor" placeholder="Doctor (e.g. Dr. Sharma)" />
+        <button type="button" onclick="filterByDoctor()">By Doctor</button>
+        <input type="text" id="searchDisease" placeholder="Disease (e.g. Diabetes)" />
+        <button type="button" onclick="filterByDisease()">By Disease</button>
+        <input type="text" id="searchStatus" placeholder="Status (e.g. ADMITTED)" />
+        <button type="button" onclick="filterByStatus()">By Status</button>
+        <input type="number" id="searchAge" placeholder="Age Above (e.g. 60)" />
+        <button type="button" onclick="filterByAgeAbove()">Age Above</button>
+        <button type="button" onclick="loadPatients()">Show All</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Disease</th>
+            <th>Doctor</th>
+            <th>Admission Date</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

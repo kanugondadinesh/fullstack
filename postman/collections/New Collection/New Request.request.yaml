@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"productName\": \"Mechanical Keyboard\",\r
+
+    \  \"category\": \"Electronics\",\r
+
+    \  \"brand\": \"HP\",\r
+
+    \  \"price\": 2499,\r
+
+    \  \"quantity\": 5,\r
+
+    \  \"supplierName\": \"Tech Distributors\",\r
+
+    \  \"availability\": true\r
+
+    }\r\n"
+order: 3000

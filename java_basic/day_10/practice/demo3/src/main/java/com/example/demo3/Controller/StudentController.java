@@ -3,6 +3,7 @@ package com.example.demo3.Controller;
 import java.security.Provider.Service;
 import java.util.List;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,7 +15,7 @@ import com.example.demo3.Service.StudentService;
 import com.example.demo3.model.StudentEntity;
 import org.springframework.web.bind.annotation.PutMapping;
 
-
+@CrossOrigin (origins = "*")
 @RestController
 public class StudentController {
 
@@ -46,6 +47,7 @@ public class StudentController {
     public StudentEntity getbyid(@PathVariable("id") int id) {
         return service.getStudById(id);
     }
+
 
     @DeleteMapping("/del/{id}")
     public String deletestud(@PathVariable("id") int id) {

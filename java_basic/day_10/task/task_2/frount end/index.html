@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Management</h1>
+        <form id="empForm" class="form-box">
+            <input type="hidden" id="empId">
+            <input type="text" id="employeeName" placeholder="Employee Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="phoneNumber" placeholder="Phone Number" required>
+            <input type="text" id="designation" placeholder="Designation" required>
+            <input type="text" id="department" placeholder="Department" required>
+            <input type="number" id="salary" placeholder="Salary" required>
+            <input type="date" id="joiningDate" required>
+            <select id="employmentStatus">
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="INACTIVE">INACTIVE</option>
+            </select>
+            <button type="submit" id="saveBtn">Add Employee</button>
+            <button type="button" id="cancelBtn" style="display:none;">Cancel</button>
+        </form>
+        <div class="search-box">
+            <input type="number" id="searchId" placeholder="Search by ID">
+            <button onclick="searchById()">Find ID</button>
+            <input type="text" id="searchDept" placeholder="Search by Department">
+            <button onclick="searchByDept()">Filter Dept</button>
+            <button onclick="loadEmployees()">Reset</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="empTable"></tbody>
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
