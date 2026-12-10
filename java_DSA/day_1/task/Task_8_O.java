@@ -23,7 +23,7 @@ public class Task_8_O {
             else{
                 cs+=arr[i];
 
-            }
+            }  
             if(cs>max){
                 max=cs;
                 st=ts;
